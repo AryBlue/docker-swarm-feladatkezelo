@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1">
+ <title>Feladatkezelő – Docker Swarm</title>
+ <style>
+ body { font-family: sans-serif; max-width: 600px; margin: 40px auto;
+padding: 0 16px; }
+ form { display: flex; gap: 8px; }
+ input { flex: 1; padding: 8px; }
+ button { padding: 8px 16px; }
+ li { padding: 6px 0; border-bottom: 1px solid #eee; }
+ .info { color: #666; font-size: 13px; margin-top: 16px; }
+ </style>
+</head>
+<body>
+ <h1>Feladatkezelő</h1>
+ <form id="form">
+ <input id="title" placeholder="Új feladat…" required>
+ <button type="submit">Hozzáadás</button>
+ </form> 
+<ul id="list"></ul>
+ <div class="info" id="info"></div>
+ <script>
+ async function load() {
+ const res = await fetch('/api/tasks');
+ const data = await res.json();
+ const list = document.getElementById('list');
+ list.innerHTML = '';
+ data.tasks.forEach(t => {
+ const li = document.createElement('li');
+ li.textContent = t.title + ' (' + t.created_at.slice(0,
+16).replace('T', ' ') + ')';
+ list.appendChild(li);
+ });
+ document.getElementById('info').textContent =
+ 'Backend: ' + data.served_by + ' | Frontend: ' + res.headers.get('XFrontend');
+ }
+ document.getElementById('form').addEventListener('submit', async e => {
+ e.preventDefault();
+ const input = document.getElementById('title');
+ await fetch('/api/tasks', {
+ method: 'POST',
+ headers: { 'Content-Type': 'application/json' },
+ body: JSON.stringify({ title: input.value })
+ });
+ input.value = '';
+ load();
+ });
+ load();
+ </script>
+</body>
+</html>
