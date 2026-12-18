@@ -2,7 +2,7 @@
 
 Egyszerű, háromrétegű webes feladatkezelő, amely Docker Swarmban fut, és nyilvános URL-en érhető el. A felhasználó új feladatot vehet fel, és listázhatja a korábban rögzítetteket. Az oldal alján látszik, melyik frontend- és backend-konténer szolgálta ki a kérést, így a terheléselosztás szemmel követhető.
 
-- **Nyilvános URL:** `[IDE AZ AKTUÁLIS trycloudflare.com CÍM]` (ideiglenes, lásd: Ismert korlátozások)
+- **Nyilvános URL:** `https://liberty-atomic-venues-gods.trycloudflare.com/` (ideiglenes, lásd: Ismert korlátozások)
 - **Repository:** https://github.com/AryBlue/docker-swarm-feladatkezelo
 - **Image-ek:** `justthebluest/feladat-frontend:1.1`, `justthebluest/feladat-backend:1.2` (Docker Hub)
 
