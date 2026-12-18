@@ -2,7 +2,7 @@ version: "3.8"
 
 services:
   frontend:
-    image: justthebluest/feladat-frontend:1.0
+    image: justthebluest/feladat-frontend:1.1
     ports:
       - "8080:80"
     networks:
@@ -18,7 +18,7 @@ services:
         condition: on-failure
 
   backend:
-    image: justthebluest/feladat-backend:1.1
+    image: justthebluest/feladat-backend:1.2
     environment:
       DB_HOST: db
       DB_NAME: feladatok

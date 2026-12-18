@@ -68,7 +68,7 @@ def list_tasks():
         tasks.append({
             "id": r[0],
             "title": r[1],
-            "created_at": r[2].isoformat(),
+            "created_at": r[2].isoformat() + "Z",
         })
     return jsonify(
         tasks=tasks, served_by=socket.gethostname()
